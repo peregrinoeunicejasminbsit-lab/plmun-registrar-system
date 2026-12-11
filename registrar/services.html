@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | PLMun</title>
+    <link rel="stylesheet" href="registrar.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>PLMun</h2>
+        <p>Registrar System</p>
+    </div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="appointments.html" class="nav-link">Appointments</a>
+        <a href="queue.html" class="nav-link">Queue Management</a>
+        <a href="walk-in.html" class="nav-link">Walk-in Transaction</a>
+        <a href="services.html" class="nav-link active">Services</a>
+        <a href="reports.html" class="nav-link">Reports</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h1>Registrar Services</h1>
+            <p>Manage available registrar services and requirements.</p>
+        </div>
+    </div>
+
+    <!-- SERVICES TABLE -->
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Available Services</h2>
+
+            <button
+                type="button"
+                class="btn btn-green"
+                id="addServiceBtn">
+                + Add Service
+            </button>
+        </div>
+
+        <div class="filter-bar">
+
+            <input
+                type="text"
+                id="serviceSearch"
+                placeholder="Search services..."
+            >
+
+            <select id="serviceStatusFilter">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Service Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Preparation Days</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="servicesTableBody">
+                    <tr>
+                        <td colspan="6">Loading services...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="servicesMessage"></p>
+
+    </div>
+
+
+    <!-- ADD / EDIT SERVICE FORM -->
+
+    <div class="panel" id="serviceFormPanel" style="display: none;">
+
+        <div class="panel-header">
+            <h2 id="serviceFormTitle">Add New Service</h2>
+        </div>
+
+        <form id="serviceForm">
+
+            <input
+                type="hidden"
+                id="serviceId"
+            >
+
+            <div class="filter-bar">
+
+                <div>
+                    <label for="serviceName">Service Name</label>
+                    <input
+                        type="text"
+                        id="serviceName"
+                        placeholder="Enter service name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="serviceCategory">Category</label>
+                    <input
+                        type="text"
+                        id="serviceCategory"
+                        placeholder="Enter category"
+                    >
+                </div>
+
+                <div>
+                    <label for="servicePrice">Price (PHP)</label>
+                    <input
+                        type="number"
+                        id="servicePrice"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                    >
+                </div>
+
+                <div>
+                    <label for="servicePrepDays">Preparation Days</label>
+                    <input
+                        type="number"
+                        id="servicePrepDays"
+                        min="0"
+                        step="1"
+                        value="0"
+                    >
+                </div>
+
+            </div>
+
+            <div>
+                <label for="serviceDescription">Description</label>
+                <textarea
+                    id="serviceDescription"
+                    rows="3"
+                    placeholder="Enter service description"
+                ></textarea>
+            </div>
+
+            <div>
+                <label for="servicePurpose">Purpose</label>
+                <textarea
+                    id="servicePurpose"
+                    rows="3"
+                    placeholder="Enter service purpose"
+                ></textarea>
+            </div>
+
+            <div>
+                <label for="serviceStatus">Status</label>
+                <select id="serviceStatus">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="panel-header">
+
+                <button
+                    type="submit"
+                    class="btn btn-green"
+                    id="saveServiceBtn">
+                    Save Service
+                </button>
+
+                <button
+                    type="button"
+                    class="btn"
+                    id="cancelServiceBtn">
+                    Cancel
+                </button>
+
+            </div>
+
+            <p id="serviceFormMessage"></p>
+
+        </form>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="registrar.js"></script>
+
+</body>
+</html>

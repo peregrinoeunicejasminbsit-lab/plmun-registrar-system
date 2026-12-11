@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | PLMun</title>
+    <link rel="stylesheet" href="registrar.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <h2>PLMun</h2>
+        <p>Registrar System</p>
+    </div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="appointments.html" class="nav-link">Appointments</a>
+        <a href="queue.html" class="nav-link">Queue Management</a>
+        <a href="walk-in.html" class="nav-link">Walk-in Transaction</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="reports.html" class="nav-link active">Reports</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h1>Reports</h1>
+            <p>View registrar transaction reports.</p>
+        </div>
+    </div>
+
+    <div class="report-summary">
+
+        <div class="report-card">
+            <h3>Total Transactions</h3>
+            <strong id="totalTransactions">0</strong>
+        </div>
+
+        <div class="report-card">
+            <h3>Completed</h3>
+            <strong id="completedTransactions">0</strong>
+        </div>
+
+        <div class="report-card">
+            <h3>In Progress</h3>
+            <strong id="inProgressTransactions">0</strong>
+        </div>
+
+        <div class="report-card">
+            <h3>Pending</h3>
+            <strong id="pendingTransactions">0</strong>
+        </div>
+
+        <div class="report-card">
+            <h3>Approved</h3>
+            <strong id="approvedTransactions">0</strong>
+        </div>
+
+        <div class="report-card">
+            <h3>Cancelled</h3>
+            <strong id="cancelledTransactions">0</strong>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Transaction Report</h2>
+        </div>
+
+        <div class="filter-bar">
+
+            <label for="reportStartDate">From:</label>
+            <input type="date" id="reportStartDate">
+
+            <label for="reportEndDate">To:</label>
+            <input type="date" id="reportEndDate">
+
+            <button
+                type="button"
+                class="btn btn-green"
+                id="generateReportBtn">
+                Generate Report
+            </button>
+
+            <button
+                type="button"
+                class="btn"
+                id="printReportBtn">
+                Print Report
+            </button>
+
+        </div>
+
+        <p id="reportMessage"></p>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Queue No.</th>
+                        <th>Student</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportTableBody">
+                    <tr>
+                        <td colspan="5">Loading transactions...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="registrar.js"></script>
+
+</body>
+</html>

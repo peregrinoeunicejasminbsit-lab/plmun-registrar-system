@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLMun TV Queue Display</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase/supabase.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #10251d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 25px;
+            text-align: center;
+            background: #173b2c;
+            border-bottom: 3px solid #d6b65d;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #d6b65d;
+            letter-spacing: 3px;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        .date-area {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .date-area input {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .serving-panel {
+            background: #1c4634;
+            border: 2px solid #d6b65d;
+            border-radius: 18px;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .serving-label {
+            color: #d6b65d;
+            font-size: 25px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        #nowServingNumber {
+            font-size: clamp(90px, 15vw, 180px);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        #nowServingService {
+            font-size: clamp(22px, 3vw, 36px);
+        }
+
+        .waiting-panel {
+            margin-top: 30px;
+            background: #173b2c;
+            border-radius: 18px;
+            padding: 25px;
+        }
+
+        .waiting-panel h2 {
+            color: #d6b65d;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        #waitingList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .waiting-card {
+            background: #28583f;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .waiting-card h3 {
+            font-size: 35px;
+            margin: 0 0 10px;
+        }
+
+        .waiting-card p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        #displayMessage {
+            text-align: center;
+            margin-top: 20px;
+            color: #d6b65d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #b9c9bd;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            main {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>PLMUN</h1>
+    <p>REGISTRAR QUEUE DISPLAY</p>
+</header>
+
+<main>
+
+    <div class="date-area">
+        <label for="queueDate">Queue Date: </label>
+        <input type="date" id="queueDate">
+    </div>
+
+    <section class="serving-panel">
+        <div class="serving-label">NOW SERVING</div>
+        <div id="nowServingNumber">—</div>
+        <div id="nowServingService">No customer currently being served</div>
+    </section>
+
+<section id="recallBanner" style="
+    display: none;
+    margin-top: 20px;
+    padding: 25px;
+    background: #8b2020;
+    border: 3px solid #d6b65d;
+    border-radius: 18px;
+    text-align: center;
+">
+    <h2 style="color: #ffffff; font-size: 32px;">
+        QUEUE RECALL
+    </h2>
+    <div id="recallQueueNumber" style="
+        font-size: 65px;
+        font-weight: bold;
+        color: #ffffff;
+    ">—</div>
+    <p style="font-size: 24px; color: #ffffff;">
+        PLEASE PROCEED TO THE REGISTRAR
+    </p>
+</section>
+
+    <section class="waiting-panel">
+        <h2>NEXT IN QUEUE</h2>
+        <div id="waitingList">
+            <p>No waiting customers.</p>
+        </div>
+    </section>
+
+    <p id="displayMessage">Connecting to queue...</p>
+
+</main>
+
+<footer>
+    Please wait for your queue number to be called.
+</footer>
+
+<script>
+const tvClient = window.supabaseClient;
+
+const recallBanner = document.getElementById("recallBanner");
+const recallQueueNumber = document.getElementById("recallQueueNumber");
+
+let recallHideTimer;
+
+tvClient
+    .channel("registrar-tv-queue")
+    .on("broadcast", { event: "queue_recall" }, (message) => {
+        const data = message?.payload || message;
+
+        recallQueueNumber.textContent = data?.queue_number || "—";
+        recallBanner.style.display = "block";
+
+        clearTimeout(recallHideTimer);
+
+        recallHideTimer = setTimeout(() => {
+            recallBanner.style.display = "none";
+        }, 8000);
+
+        console.log("TV recall received:", data);
+    })
+    .subscribe((status) => {
+        console.log("TV recall channel status:", status);
+    });
+
+const dateInput = document.getElementById("queueDate");
+
+function getLocalDate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+dateInput.value = getLocalDate();
+
+function getTVQueueLabel(appointment) {
+    const prefix = appointment.queue_type === "walk_in" ? "W-" : "A-";
+
+    if (appointment.queue_number == null) {
+        return "Not assigned";
+    }
+
+    return prefix + String(appointment.queue_number).padStart(3, "0");
+}
+
+async function loadTVQueue() {
+    const servingNumber = document.getElementById("nowServingNumber");
+    const servingService = document.getElementById("nowServingService");
+    const waitingList = document.getElementById("waitingList");
+    const message = document.getElementById("displayMessage");
+
+    try {
+        if (!tvClient) {
+            throw new Error("Supabase client is unavailable.");
+        }
+
+        const selectedDate = dateInput.value;
+
+        const { data: appointments, error } = await tvClient
+            .from("tbl_appointments")
+          .select("appointment_id, student_ID, service_id, queue_number, queue_type, appointment_time, status")
+            .eq("appointment_date", selectedDate)
+            .in("status", ["approved", "in_progress", "serving"])
+            .order("queue_number", { ascending: true });
+
+        if (error) throw error;
+
+        const queue = appointments || [];
+
+        const current = queue.find(item =>
+            ["in_progress", "serving"].includes(item.status)
+        );
+
+        if (current) {
+          servingNumber.textContent = getTVQueueLabel(current);
+            const { data: service, error: serviceError } =
+                await tvClient
+                    .from("tbl_services")
+                    .select("service_name")
+                    .eq("service_id", current.service_id)
+                    .maybeSingle();
+
+            if (serviceError) throw serviceError;
+
+            servingService.textContent =
+                service?.service_name || "Service information unavailable";
+        } else {
+            servingNumber.textContent = "—";
+            servingService.textContent =
+                "No customer currently being served";
+        }
+
+        const waiting = queue.filter(item => item.status === "approved");
+
+        if (waiting.length === 0) {
+            waitingList.innerHTML = "<p>No waiting customers.</p>";
+        } else {
+            waitingList.innerHTML = "";
+
+            for (const item of waiting) {
+                const { data: service, error: serviceError } =
+                    await tvClient
+                        .from("tbl_services")
+                        .select("service_name")
+                        .eq("service_id", item.service_id)
+                        .maybeSingle();
+
+                if (serviceError) throw serviceError;
+
+                const card = document.createElement("div");
+                card.className = "waiting-card";
+
+                const number = document.createElement("h3");
+                number.textContent = getTVQueueLabel(item);
+
+                const serviceName = document.createElement("p");
+                serviceName.textContent =
+                    service?.service_name || "Service unavailable";
+
+                card.appendChild(number);
+                card.appendChild(serviceName);
+                waitingList.appendChild(card);
+            }
+        }
+
+        message.textContent =
+            "Queue display updated: " + new Date().toLocaleTimeString();
+
+    } catch (error) {
+        console.error("TV Queue Display error:", error);
+        message.textContent = "Unable to load queue: " + error.message;
+    }
+}
+
+dateInput.addEventListener("change", loadTVQueue);
+
+loadTVQueue();
+setInterval(loadTVQueue, 3000);
+</script>
+
+</body>
+</html>

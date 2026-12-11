@@ -1,0 +1,2651 @@
+/* ========================================
+   GENERAL
+   ======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background-color: #f1f7f3;
+
+    color: #333;
+
+}
+
+
+
+/* ========================================
+   LOGIN / REGISTER
+   ======================================== */
+
+.auth-container {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 30px;
+
+}
+
+
+.auth-box {
+
+    width: 100%;
+
+    max-width: 450px;
+
+    background-color: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 20px
+        rgba(0, 0, 0, 0.12);
+
+}
+
+
+.logo-area {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+.logo-area h1 {
+
+    margin: 0;
+
+    color: #006633;
+
+    font-size: 32px;
+
+}
+
+
+.logo-area p {
+
+    margin-top: 8px;
+
+    color: #666;
+
+    font-size: 14px;
+
+}
+
+
+.auth-box h2 {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    color: #333;
+
+}
+
+
+
+/* ========================================
+   FORM
+   ======================================== */
+
+.form-group {
+
+    margin-bottom: 18px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+
+    color: #333;
+
+}
+
+
+.form-group input,
+.form-group select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    background-color: white;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+
+    outline: none;
+
+    border-color: #006633;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(0, 102, 51, 0.1);
+
+}
+
+
+
+/* ========================================
+   PRIMARY BUTTON
+   ======================================== */
+
+.primary-button {
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 10px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background-color: #006633;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+.primary-button:hover {
+
+    background-color: #004d26;
+
+}
+
+
+
+/* ========================================
+   LOGIN / REGISTER LINK
+   ======================================== */
+
+.auth-link {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #666;
+
+    font-size: 14px;
+
+}
+
+
+.auth-link a {
+
+    color: #006633;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+
+.auth-link a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+
+/* ========================================
+   STUDENT DASHBOARD
+   ======================================== */
+
+.navbar {
+
+    width: 100%;
+
+    min-height: 65px;
+
+    background-color: #006633;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 40px;
+
+}
+
+
+.navbar-brand {
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+}
+
+
+.navbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+
+.logout-button {
+
+    padding: 9px 18px;
+
+    border: 1px solid white;
+
+    border-radius: 7px;
+
+    background-color: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+
+.logout-button:hover {
+
+    background-color: white;
+
+    color: #006633;
+
+}
+
+
+
+/* ========================================
+   DASHBOARD
+   ======================================== */
+
+.dashboard {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 40px auto;
+
+}
+
+
+.welcome-section {
+
+    margin-bottom: 35px;
+
+}
+
+
+.welcome-section h1 {
+
+    color: #006633;
+
+    margin-bottom: 8px;
+
+}
+
+
+.welcome-section p {
+
+    color: #555;
+
+}
+
+
+
+/* ========================================
+   DASHBOARD CARDS
+   ======================================== */
+
+.dashboard-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.dashboard-card {
+
+    background-color: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.10);
+
+    transition:
+        transform 0.2s ease;
+
+}
+
+
+.dashboard-card:hover {
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+.card-icon {
+
+    font-size: 35px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.dashboard-card h2 {
+
+    color: #006633;
+
+    margin-bottom: 10px;
+
+}
+
+
+.dashboard-card p {
+
+    color: #666;
+
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+/* ========================================
+   DASHBOARD BUTTON
+   ======================================== */
+
+.dashboard-button {
+
+    padding: 11px 20px;
+
+    background-color: #006633;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+
+
+.dashboard-button:hover {
+
+    background-color: #004d26;
+
+}
+
+
+
+/* ========================================
+   CURRENT APPOINTMENT
+   ======================================== */
+
+.status-section {
+
+    margin-top: 35px;
+
+}
+
+
+.status-section h2 {
+
+    color: #006633;
+
+}
+
+
+.appointment-status {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+
+    background-color: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.10);
+
+}
+
+
+.status-label {
+
+    display: block;
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.status-item strong {
+
+    color: #333;
+
+}
+
+
+.status-pending {
+
+    color: #b8860b !important;
+
+}
+
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+
+        padding: 0 20px;
+
+    }
+
+
+    .dashboard {
+
+        width: 90%;
+
+    }
+
+
+    .dashboard-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .appointment-status {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .auth-box {
+
+        padding: 25px;
+
+    }
+
+
+    .navbar-brand {
+
+        font-size: 17px;
+
+    }
+
+
+    .navbar-right span {
+
+        display: none;
+
+    }
+
+
+    .appointment-status {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+/* ========================================
+   GENERAL PAGE CONTAINER
+   ======================================== */
+
+.page-container {
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin: 40px auto;
+
+}
+
+
+.page-header {
+
+    margin-bottom: 30px;
+
+}
+
+
+.page-header h1 {
+
+    color: #006633;
+
+    margin-bottom: 8px;
+
+}
+
+
+.page-header p {
+
+    color: #666;
+
+}
+
+
+
+/* ========================================
+   FORM CARD
+   ======================================== */
+
+.form-card {
+
+    background-color: white;
+
+    padding: 35px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.10);
+
+}
+
+
+.form-group small {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #777;
+
+    font-size: 12px;
+
+}
+
+
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 7px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 15px;
+
+    resize: vertical;
+
+}
+
+
+.form-group textarea:focus {
+
+    outline: none;
+
+    border-color: #006633;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(0, 102, 51, 0.1);
+
+}
+
+
+
+/* ========================================
+   FORM BUTTONS
+   ======================================== */
+
+.form-buttons {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+}
+
+
+.secondary-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 13px 20px;
+
+    border: 1px solid #006633;
+
+    border-radius: 7px;
+
+    background-color: white;
+
+    color: #006633;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+}
+
+
+.secondary-button:hover {
+
+    background-color: #f1f7f3;
+
+}
+
+
+
+/* ========================================
+   APPOINTMENT CARD
+   ======================================== */
+
+.appointment-card {
+
+    background-color: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.10);
+
+    margin-bottom: 25px;
+
+}
+
+
+.appointment-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+}
+
+
+.appointment-header h2 {
+
+    margin-top: 0;
+
+    margin-bottom: 5px;
+
+    color: #006633;
+
+}
+
+
+.appointment-header p {
+
+    margin-top: 0;
+
+    color: #777;
+
+}
+
+
+.status-badge {
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+}
+
+
+.status-badge.pending {
+
+    background-color: #fff3cd;
+
+    color: #856404;
+
+}
+
+
+.status-badge.approved {
+
+    background-color: #d4edda;
+
+    color: #155724;
+
+}
+
+
+.status-badge.rejected {
+
+    background-color: #f8d7da;
+
+    color: #721c24;
+
+}
+
+
+.appointment-details {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #eee;
+
+}
+
+
+.detail-label {
+
+    display: block;
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.appointment-note {
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    background-color: #f1f7f3;
+
+    border-left: 4px solid #006633;
+
+    color: #555;
+
+}
+
+
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+
+.empty-state {
+
+    text-align: center;
+
+    background-color: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.08);
+
+}
+
+
+.empty-icon {
+
+    font-size: 40px;
+
+}
+
+
+.empty-state h2 {
+
+    color: #006633;
+
+}
+
+
+.empty-state p {
+
+    color: #777;
+
+}
+
+
+
+/* ========================================
+   QUEUE CARD
+   ======================================== */
+
+.queue-card {
+
+    background-color: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.10);
+
+}
+
+
+.queue-label {
+
+    color: #777;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+.queue-number {
+
+    color: #006633;
+
+    font-size: 80px;
+
+    font-weight: bold;
+
+    margin: 15px 0;
+
+}
+
+
+.queue-status-text {
+
+    color: #b8860b;
+
+    font-weight: bold;
+
+    font-size: 18px;
+
+    margin-bottom: 30px;
+
+}
+
+
+.queue-information {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #eee;
+
+}
+
+
+.queue-info-item span {
+
+    display: block;
+
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.queue-info-item strong {
+
+    color: #333;
+
+}
+
+
+
+/* ========================================
+   INFORMATION CARD
+   ======================================== */
+
+.information-card {
+
+    background-color: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    margin-top: 25px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.08);
+
+}
+
+
+.information-card h2 {
+
+    color: #006633;
+
+}
+
+
+.information-card p {
+
+    color: #666;
+
+    line-height: 1.6;
+
+}
+
+
+
+/* ========================================
+   WALK-IN WARNING
+   ======================================== */
+
+.walk-in-warning {
+
+    padding: 15px;
+
+    margin-top: 20px;
+
+    background-color: #fff3cd;
+
+    border-left: 4px solid #d39e00;
+
+    color: #665000;
+
+    line-height: 1.5;
+
+}
+
+
+
+/* ========================================
+   GENERATED QUEUE
+   ======================================== */
+
+.generated-queue {
+
+    display: none;
+
+    text-align: center;
+
+    background-color: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    margin-top: 30px;
+
+    box-shadow:
+        0 4px 15px
+        rgba(0, 0, 0, 0.10);
+
+}
+
+
+.generated-queue p {
+
+    color: #777;
+
+    font-size: 16px;
+
+}
+
+
+.generated-queue #generatedQueueNumber {
+
+    color: #006633;
+
+    font-size: 80px;
+
+    font-weight: bold;
+
+    margin: 15px 0;
+
+}
+
+
+.generated-queue span {
+
+    display: block;
+
+    color: #555;
+
+    margin-bottom: 25px;
+
+}
+
+
+
+/* ========================================
+   BACK BUTTON
+   ======================================== */
+
+.back-button {
+
+    display: inline-block;
+
+    margin-top: 25px;
+
+    color: #006633;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+
+.back-button:hover {
+
+    text-decoration: underline;
+
+}
+
+
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 768px) {
+
+    .appointment-details {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .queue-information {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .form-buttons {
+
+        flex-direction: column;
+
+    }
+
+
+    .form-buttons a,
+    .form-buttons button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .page-container {
+
+        width: 92%;
+
+    }
+
+
+    .form-card {
+
+        padding: 25px;
+
+    }
+
+
+    .queue-number {
+
+        font-size: 60px;
+
+    }
+
+
+    .queue-information {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =========================================
+   PLMUN STUDENT PORTAL
+   ELEGANT GREEN DESIGN REFRESH
+========================================= */
+
+:root {
+    --plmun-forest: #123f2d;
+    --plmun-green: #245b43;
+    --plmun-gold: #c5a15a;
+    --plmun-ivory: #f5f5f0;
+    --plmun-border: #e2e7e0;
+    --plmun-text: #26352c;
+    --plmun-muted: #748078;
+}
+
+/* GENERAL */
+body {
+    background: var(--plmun-ivory);
+    color: var(--plmun-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* NAVIGATION */
+.navbar {
+    background: var(--plmun-forest);
+    border-bottom: 3px solid var(--plmun-gold);
+    min-height: 72px;
+    padding: 0 5%;
+    box-shadow: 0 3px 12px rgba(18, 63, 45, 0.10);
+}
+
+.navbar-brand {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-right {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.logout-button {
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.logout-button:hover {
+    color: var(--plmun-forest);
+}
+
+/* HEADINGS */
+.welcome-section h1,
+.page-header h1 {
+    color: var(--plmun-forest);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.welcome-section p,
+.page-header p {
+    color: var(--plmun-muted);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-card,
+.appointment-status,
+.form-card,
+.appointment-card,
+.empty-state,
+.queue-card,
+.information-card,
+.generated-queue {
+    background: #ffffff;
+    border: 1px solid var(--plmun-border);
+    border-radius: 9px;
+    box-shadow: 0 4px 16px rgba(25, 53, 36, 0.05);
+}
+
+.dashboard-card {
+    border-top: 3px solid var(--plmun-gold);
+    padding: 32px;
+}
+
+.dashboard-card h2 {
+    color: var(--plmun-forest);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.dashboard-card p {
+    color: var(--plmun-muted);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.65;
+}
+
+.card-icon {
+    font-size: 38px;
+}
+
+/* BUTTONS */
+.primary-button,
+.dashboard-button {
+    background: var(--plmun-forest);
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.primary-button:hover,
+.dashboard-button:hover {
+    background: var(--plmun-green);
+}
+
+.secondary-button {
+    border-color: var(--plmun-forest);
+    color: var(--plmun-forest);
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.secondary-button:hover {
+    background: var(--plmun-green-light, #eaf1eb);
+}
+
+/* FORMS */
+.form-card {
+    padding: 38px;
+}
+
+.form-group label {
+    color: var(--plmun-forest);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid #d5ddd5;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--plmun-text);
+    padding: 13px 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--plmun-green);
+    box-shadow: 0 0 0 3px rgba(36, 91, 67, 0.10);
+}
+
+.form-group small {
+    color: var(--plmun-muted);
+    font-size: 13px;
+}
+
+/* APPOINTMENTS */
+.appointment-header h2 {
+    color: var(--plmun-forest);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.appointment-header p {
+    color: var(--plmun-muted);
+    font-size: 15px;
+}
+
+.appointment-details {
+    border-top-color: var(--plmun-border);
+}
+
+.detail-label {
+    color: var(--plmun-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.appointment-note {
+    background: #edf2ed;
+    border-left-color: var(--plmun-gold);
+    color: var(--plmun-text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* STATUS */
+.status-label {
+    color: var(--plmun-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-item strong {
+    color: var(--plmun-forest);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.status-badge {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* QUEUE */
+.queue-card {
+    border-top: 3px solid var(--plmun-gold);
+    padding: 45px;
+}
+
+.queue-label {
+    color: var(--plmun-muted);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.queue-number,
+.generated-queue #generatedQueueNumber {
+    color: var(--plmun-forest);
+    font-family: Georgia, serif;
+    font-size: 84px;
+    font-weight: 700;
+}
+
+.queue-status-text {
+    color: var(--plmun-green);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.queue-information {
+    border-top-color: var(--plmun-border);
+}
+
+.queue-info-item span {
+    color: var(--plmun-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.queue-info-item strong {
+    color: var(--plmun-forest);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* EMPTY AND INFORMATION STATES */
+.empty-state h2,
+.information-card h2 {
+    color: var(--plmun-forest);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.empty-state p,
+.information-card p {
+    color: var(--plmun-muted);
+    font-size: 16px;
+}
+
+/* LINKS */
+.auth-link {
+    font-size: 15px;
+}
+
+.auth-link a,
+.back-button {
+    color: var(--plmun-green);
+    font-weight: 700;
+}
+
+/* AUTHENTICATION */
+.auth-box {
+    border-top: 4px solid var(--plmun-gold);
+    border-radius: 9px;
+}
+
+.logo-area h1 {
+    color: var(--plmun-forest);
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.logo-area p {
+    color: var(--plmun-muted);
+    font-size: 15px;
+}
+
+.auth-box h2 {
+    color: var(--plmun-forest);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .welcome-section h1,
+    .page-header h1 {
+        font-size: 29px;
+    }
+
+    .form-card {
+        padding: 25px;
+    }
+
+    .dashboard-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+    .queue-number,
+    .generated-queue #generatedQueueNumber {
+        font-size: 60px;
+    }
+}
+
+
+/* =========================================
+   PLMUN STUDENT DASHBOARD - FINAL LAYOUT
+========================================= */
+
+/* MAIN CONTENT */
+.dashboard {
+    width: min(92%, 1180px);
+    max-width: 1180px;
+    margin: 48px auto;
+}
+
+/* WELCOME SECTION */
+.welcome-section {
+    margin-bottom: 32px;
+}
+
+.welcome-section h1 {
+    font-size: 34px;
+    margin: 0 0 10px;
+    line-height: 1.25;
+}
+
+.welcome-section p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* TWO-BY-TWO CARD LAYOUT */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* INDIVIDUAL CARDS */
+.dashboard-card {
+    min-height: 235px;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    border: 1px solid var(--plmun-border);
+    border-top: 3px solid var(--plmun-gold);
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(25, 53, 36, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(25, 53, 36, 0.10);
+}
+
+/* ICON CONTAINER */
+.card-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 20px;
+    border-radius: 10px;
+    background: #edf2ed;
+    color: var(--plmun-forest);
+    font-size: 30px;
+}
+
+/* PREVENT OVERSIZED SVG ICONS */
+.card-icon svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* CARD HEADINGS */
+.dashboard-card h2 {
+    margin: 0 0 10px;
+    color: var(--plmun-forest);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* CARD DESCRIPTIONS */
+.dashboard-card p {
+    margin: 0 0 22px;
+    color: var(--plmun-muted);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 440px;
+}
+
+/* CARD BUTTONS */
+.dashboard-card .dashboard-button {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 11px 19px;
+    min-height: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+/* CURRENT APPOINTMENT */
+.status-section {
+    margin-top: 38px;
+}
+
+.status-section h2 {
+    margin-bottom: 16px;
+    color: var(--plmun-forest);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.appointment-status {
+    padding: 26px;
+    gap: 24px;
+    border-radius: 10px;
+}
+
+.status-item {
+    min-width: 0;
+}
+
+.status-label {
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.status-item strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .dashboard {
+        width: 92%;
+        margin: 32px auto;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .dashboard-card {
+        min-height: 215px;
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 29px;
+    }
+
+    .appointment-status {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    .dashboard {
+        width: 90%;
+    }
+
+    .dashboard-card {
+        padding: 22px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 19px;
+    }
+
+    .appointment-status {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 0 16px;
+    }
+}
+
+/* =========================================
+   PLMUN SPLIT-SCREEN LOGIN DESIGN
+========================================= */
+
+.login-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #f5f5f0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.login-layout {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    min-height: 100vh;
+}
+
+/* LEFT BRANDING PANEL */
+
+.login-brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 55px 9%;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            145deg,
+            #173f35 0%,
+            #103329 55%,
+            #0b2922 100%
+        );
+    color: #ffffff;
+}
+
+.login-brand-panel::after {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    right: -180px;
+    bottom: -180px;
+    border: 1px solid rgba(197, 161, 90, 0.22);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(197, 161, 90, 0.035),
+        0 0 0 75px rgba(197, 161, 90, 0.025);
+    pointer-events: none;
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-seal {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #c5a15a;
+    border-radius: 50%;
+    color: #e1c78f;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.brand-institution {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.brand-institution strong {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.brand-institution span {
+    color: #d0b77f;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: 65px 0;
+}
+
+.brand-eyebrow,
+.form-eyebrow {
+    color: #c5a15a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.brand-content h1 {
+    margin: 22px 0;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 6vw, 78px);
+    line-height: 0.98;
+    letter-spacing: 1px;
+}
+
+.brand-content h1 span {
+    color: #d2b77d;
+}
+
+.gold-divider {
+    width: 75px;
+    height: 3px;
+    margin: 28px 0;
+    background: #c5a15a;
+}
+
+.brand-content h2 {
+    margin: 0 0 16px;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.brand-content p {
+    max-width: 430px;
+    color: #d2ded7;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.brand-footer {
+    position: relative;
+    z-index: 1;
+    color: #c5a15a;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.login-form-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 9% 30px;
+    background: #f7f6f0;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-heading {
+    margin-bottom: 35px;
+}
+
+.login-heading h2 {
+    margin: 12px 0 8px;
+    color: #173f35;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.login-heading p {
+    margin: 0;
+    color: #748078;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* LOGIN INPUTS */
+
+.login-form-panel .form-group {
+    margin-bottom: 21px;
+}
+
+.login-form-panel .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #26352c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.login-form-panel .form-group input,
+.login-form-panel .form-group select {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 1px solid #d8ded7;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #26352c;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form-panel .form-group input:focus,
+.login-form-panel .form-group select:focus {
+    outline: none;
+    border-color: #245b43;
+    box-shadow: 0 0 0 3px rgba(36, 91, 67, 0.10);
+}
+
+/* SIGN IN BUTTON */
+
+.login-form-panel .login-submit {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #173f35;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-form-panel .login-submit:hover {
+    background: #245b43;
+}
+
+/* REGISTER LINK */
+
+.login-form-panel .auth-link {
+    margin-top: 27px;
+    color: #748078;
+    font-size: 14px;
+}
+
+.login-form-panel .auth-link a {
+    color: #245b43;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-form-panel .auth-link a:hover {
+    text-decoration: underline;
+}
+
+.login-panel-footer {
+    margin-top: 45px;
+    color: #89938b;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+    .login-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .login-brand-panel {
+        padding: 40px 7%;
+    }
+
+    .login-form-panel {
+        padding: 40px 7%;
+    }
+
+    .brand-content h1 {
+        font-size: 48px;
+    }
+
+    .brand-content h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .login-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand-panel {
+        min-height: 340px;
+        padding: 30px 8%;
+    }
+
+    .brand-content {
+        margin: 45px 0 25px;
+    }
+
+    .brand-content h1 {
+        font-size: 48px;
+    }
+
+    .brand-content h2 {
+        font-size: 19px;
+    }
+
+    .brand-footer {
+        font-size: 9px;
+    }
+
+    .login-form-panel {
+        padding: 45px 8%;
+    }
+
+    .login-heading h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* =========================================
+   REGISTRATION PAGE ADJUSTMENTS
+========================================= */
+
+.register-page .login-form-panel {
+    justify-content: flex-start;
+    padding-top: 55px;
+    padding-bottom: 35px;
+}
+
+.register-page .login-heading {
+    margin-bottom: 28px;
+}
+
+.register-page .login-form-panel .form-group {
+    margin-bottom: 17px;
+}
+
+.register-page .login-panel-footer {
+    margin-top: 35px;
+}
+
+@media (max-width: 650px) {
+    .register-page .login-form-panel {
+        padding-top: 40px;
+    }
+}
+
+/* OFFICIAL PLMUN LOGO */
+
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #ffffff;
+    border: 2px solid #c5a15a;
+    border-radius: 50%;
+    padding: 3px;
+    display: block;
+}
+
+
+/* PLMUN LOGO - FIXED DISPLAY */
+
+.brand-seal {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+    border: 2px solid #c5a15a;
+    border-radius: 50%;
+    padding: 3px;
+}
+
+/* =========================================
+   PLMUN REFERENCE-INSPIRED LOGIN DESIGN
+========================================= */
+
+.reference-login-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #f5f5f0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #24372e;
+}
+
+/* TOP UNIVERSITY HEADER */
+
+.reference-header {
+    min-height: 82px;
+    padding: 10px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #103c30;
+    border-bottom: 3px solid #c5a15a;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.reference-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.reference-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+.reference-university-name {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.reference-university-name strong {
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.reference-university-name span {
+    color: #d6bd83;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.reference-header-label {
+    color: #e3d3a9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* MAIN LAYOUT */
+
+.reference-main {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    min-height: calc(100vh - 130px);
+    padding: 35px 5%;
+    gap: 35px;
+    align-items: stretch;
+}
+
+/* LEFT GREEN HERO */
+
+.reference-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-height: 590px;
+    padding: 65px 8%;
+    border-radius: 5px;
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(197, 161, 90, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #164d3d,
+            #0d3028
+        );
+    color: #ffffff;
+}
+
+.reference-hero::before,
+.reference-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(218, 190, 128, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.reference-hero::before {
+    width: 420px;
+    height: 420px;
+    right: -180px;
+    bottom: -160px;
+}
+
+.reference-hero::after {
+    width: 320px;
+    height: 320px;
+    right: -130px;
+    bottom: -110px;
+}
+
+.reference-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+}
+
+.reference-eyebrow {
+    color: #d6b978;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.reference-hero h1 {
+    margin: 25px 0;
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(52px, 6vw, 82px);
+    line-height: 0.98;
+    letter-spacing: 1px;
+}
+
+.reference-hero h1 span {
+    color: #d8bb7b;
+}
+
+.reference-gold-line {
+    width: 75px;
+    height: 3px;
+    margin: 30px 0;
+    background: #c5a15a;
+}
+
+.reference-hero h2 {
+    margin: 0 0 15px;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.reference-hero p {
+    max-width: 450px;
+    color: #d5e0d9;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.reference-hero-footer {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.reference-hero-footer span {
+    padding: 9px 15px;
+    border: 1px solid rgba(214, 185, 120, 0.5);
+    border-radius: 20px;
+    color: #e4d4ad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.reference-watermark {
+    position: absolute;
+    right: 5%;
+    bottom: 5%;
+    color: rgba(255, 255, 255, 0.035);
+    font-family: Georgia, serif;
+    font-size: clamp(100px, 15vw, 190px);
+    font-weight: 700;
+    pointer-events: none;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.reference-login-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.reference-login-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 42px;
+    border: 1px solid #e3e5dc;
+    border-top: 4px solid #c5a15a;
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 10px 35px rgba(20, 50, 35, 0.08);
+}
+
+.reference-form-heading {
+    margin-bottom: 32px;
+}
+
+.reference-form-eyebrow {
+    color: #b28d48;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.reference-form-heading h2 {
+    margin: 12px 0 8px;
+    color: #173f35;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.reference-form-heading p {
+    margin: 0;
+    color: #778179;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* INPUT FIELDS */
+
+.reference-login-card .form-group {
+    margin-bottom: 21px;
+}
+
+.reference-login-card .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #26352c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.reference-login-card .form-group input,
+.reference-login-card .form-group select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 14px;
+    border: 1px solid #d9ded7;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #26352c;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.reference-login-card .form-group input:focus,
+.reference-login-card .form-group select:focus {
+    outline: none;
+    border-color: #28664d;
+    box-shadow: 0 0 0 3px rgba(40, 102, 77, 0.10);
+}
+
+/* LOGIN BUTTON */
+
+.reference-login-button {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 51px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 5px;
+    background: #176044;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.reference-login-button:hover {
+    background: #0e4935;
+}
+
+/* REGISTER LINK */
+
+.reference-register-link {
+    margin-top: 25px;
+    color: #778179;
+    font-size: 13px;
+    text-align: center;
+}
+
+.reference-register-link a {
+    color: #176044;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.reference-register-link a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+.reference-footer {
+    padding: 15px 20px;
+    color: #818a82;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .reference-main {
+        grid-template-columns: 1fr 0.95fr;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .reference-login-card {
+        padding: 30px;
+    }
+
+    .reference-hero {
+        padding: 45px;
+    }
+
+    .reference-hero h1 {
+        font-size: 55px;
+    }
+}
+
+@media (max-width: 700px) {
+    .reference-header {
+        padding: 12px 18px;
+    }
+
+    .reference-header-label {
+        display: none;
+    }
+
+    .reference-university-name strong {
+        font-size: 11px;
+    }
+
+    .reference-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .reference-main {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .reference-hero {
+        min-height: 390px;
+        padding: 35px 28px;
+    }
+
+    .reference-hero h1 {
+        font-size: 52px;
+    }
+
+    .reference-login-area {
+        padding: 10px 0 25px;
+    }
+
+    .reference-login-card {
+        padding: 28px 22px;
+    }
+
+    .reference-form-heading h2 {
+        font-size: 29px;
+    }
+}
+
+
+/* =========================================
+   PLMUN REGISTRATION PAGE
+========================================= */
+
+.reference-register-page .reference-main {
+    align-items: stretch;
+}
+
+.reference-register-page .reference-hero {
+    min-height: 700px;
+}
+
+.reference-register-page .reference-login-area {
+    align-items: flex-start;
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+.reference-register-page .reference-login-card {
+    max-width: 450px;
+    padding: 32px 38px;
+}
+
+.reference-register-page .reference-form-heading {
+    margin-bottom: 23px;
+}
+
+.reference-register-page .reference-form-heading h2 {
+    font-size: 31px;
+}
+
+.reference-register-page .reference-login-card .form-group {
+    margin-bottom: 14px;
+}
+
+.reference-register-page .reference-login-card .form-group input,
+.reference-register-page .reference-login-card .form-group select {
+    min-height: 44px;
+}
+
+.reference-register-page .reference-login-button {
+    margin-top: 5px;
+}
+
+.reference-register-page .reference-register-link {
+    margin-top: 20px;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .reference-register-page .reference-login-card {
+        padding: 27px;
+    }
+
+    .reference-register-page .reference-hero {
+        min-height: 650px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .reference-register-page .reference-hero {
+        min-height: 370px;
+    }
+
+    .reference-register-page .reference-login-area {
+        padding: 10px 0 25px;
+    }
+
+    .reference-register-page .reference-login-card {
+        padding: 27px 22px;
+    }
+}
+
+/* APPOINTMENT PAYMENT NOTICE */
+
+.important-notice {
+    background: #fff5d6;
+    border-left: 5px solid #c5a15a;
+    padding: 18px 20px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+}
+
+.important-notice-title {
+    color: #765817;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.important-notice p {
+    color: #574a2c;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}

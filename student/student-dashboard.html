@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | PLMUN Registrar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <div class="navbar-brand">
+            PLMUN Registrar
+        </div>
+
+        <div class="navbar-right">
+
+            <span id="studentName">Student</span>
+
+            <button
+                id="logoutButton"
+                class="logout-button">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard">
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+
+            <h1>
+                Welcome,
+                <span id="dashboardStudentName">Student</span>!
+            </h1>
+
+            <p>
+                Manage your registrar appointments
+                and queue transactions here.
+            </p>
+
+        </section>
+
+        <!-- DASHBOARD CARDS -->
+        <section class="dashboard-grid">
+
+            <!-- MAKE APPOINTMENT -->
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                        <path d="M12 13v6M9 16h6"/>
+                    </svg>
+                </div>
+
+                <h2>Make an Appointment</h2>
+                <p>Schedule an appointment with the Registrar's Office.</p>
+
+                <button class="dashboard-button" id="appointmentButton">
+                    Make Appointment
+                </button>
+
+            </div>
+
+            <!-- MY APPOINTMENTS -->
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 4h8M9 3h6v3H9z"/>
+                        <rect x="5" y="5" width="14" height="16" rx="2"/>
+                        <path d="m8 12 2 2 5-5M8 17h8"/>
+                    </svg>
+                </div>
+
+                <h2>My Appointments</h2>
+                <p>View your pending, approved, and completed appointments.</p>
+
+                <button class="dashboard-button" id="appointmentsButton">
+                    View Appointments
+                </button>
+
+            </div>
+
+            <!-- QUEUE STATUS -->
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16v16H4z"/>
+                        <path d="M8 8h8M8 12h8M8 16h4"/>
+                        <path d="M16 16h.01"/>
+                    </svg>
+                </div>
+
+                <h2>Queue Status</h2>
+                <p>Check your current queue number and status.</p>
+
+                <button class="dashboard-button" id="queueButton">
+                    View Queue
+                </button>
+
+            </div>
+
+            <!-- WALK-IN -->
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="5" r="2.5"/>
+                        <path d="M12 8v6l-4 3M12 11l4 2 2 5"/>
+                        <path d="M8 21l4-7 4 7"/>
+                    </svg>
+                </div>
+
+                <h2>Walk-in Transaction</h2>
+                <p>Get a queue number for a walk-in transaction.</p>
+
+                <button class="dashboard-button" id="walkInButton">
+                    Get Queue Number
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- CURRENT APPOINTMENT -->
+        <section class="status-section">
+
+            <h2>Current Appointment</h2>
+
+            <div class="appointment-status">
+
+                <div class="status-item">
+                    <span class="status-label">Service</span>
+                    <strong id="currentService">No appointment</strong>
+                </div>
+
+                <div class="status-item">
+                    <span class="status-label">Date</span>
+                    <strong id="currentDate">--</strong>
+                </div>
+
+                <div class="status-item">
+                    <span class="status-label">Time</span>
+                    <strong id="currentTime">--</strong>
+                </div>
+
+                <div class="status-item">
+                    <span class="status-label">Status</span>
+                    <strong id="currentStatus" class="status-pending">
+                        No appointment
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase/supabase.js"></script>
+    <script src="script.js"></script>
+
+    <!-- LOAD STUDENT NAME -->
+  
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const studentID = localStorage.getItem("studentID");
+
+    const navbarName = document.getElementById("studentName");
+    const welcomeName = document.getElementById("dashboardStudentName");
+
+    if (!studentID) {
+        console.error("Student ID is missing.");
+        return;
+    }
+
+    try {
+        const { data: student, error } = await window.supabaseClient
+            .from("tbl_student")
+            .select("student_firstname, student_lastname")
+            .eq("student_ID", Number(studentID))
+            .single();
+
+        if (error) {
+            console.error("Could not load student name:", error);
+            return;
+        }
+
+        const fullName =
+            student.student_firstname + " " + student.student_lastname;
+
+        navbarName.textContent = fullName;
+        welcomeName.textContent = fullName;
+
+        localStorage.setItem("studentName", fullName);
+
+        console.log("Student name loaded:", fullName);
+
+    } catch (error) {
+        console.error("Student name loading error:", error);
+    }
+
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make an Appointment | PLMUN Registrar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">PLMUN Registrar</div>
+
+        <div class="navbar-right">
+            <span id="studentName">Student</span>
+            <button id="logoutButton" class="logout-button" type="button">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <div class="page-header">
+            <h1>Make an Appointment</h1>
+            <p>Schedule an appointment with the Registrar's Office.</p>
+        </div>
+
+       <div class="form-card">
+
+    <div class="important-notice">
+        <div class="important-notice-title">
+            IMPORTANT
+        </div>
+
+        <p>
+            Please pay the applicable service fee at the University
+            Treasury before proceeding to the University Registrar.
+            You must present your official receipt.
+        </p>
+    </div>
+
+    <form id="appointmentForm">
+
+                <div class="form-group">
+                    <label for="appointmentService">Select Service</label>
+
+                    <select id="appointmentService" required>
+                        <option value="">Loading services...</option>
+                    </select>
+
+                    <small id="servicePrice" aria-live="polite">
+                        Select a service to view its fee.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentDate">Appointment Date</label>
+
+                    <input type="date" id="appointmentDate" required>
+
+                    <small>Same-day appointments are not allowed.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentTime">Appointment Time</label>
+
+                    <select id="appointmentTime" required>
+                        <option value="">Select a time slot</option>
+                        <option value="8:00 AM - 8:30 AM">8:00 AM - 8:30 AM</option>
+                        <option value="8:30 AM - 9:00 AM">8:30 AM - 9:00 AM</option>
+                        <option value="9:00 AM - 9:30 AM">9:00 AM - 9:30 AM</option>
+                        <option value="9:30 AM - 10:00 AM">9:30 AM - 10:00 AM</option>
+                        <option value="10:00 AM - 10:30 AM">10:00 AM - 10:30 AM</option>
+                        <option value="10:30 AM - 11:00 AM">10:30 AM - 11:00 AM</option>
+                        <option value="1:00 PM - 1:30 PM">1:00 PM - 1:30 PM</option>
+                        <option value="1:30 PM - 2:00 PM">1:30 PM - 2:00 PM</option>
+                        <option value="2:00 PM - 2:30 PM">2:00 PM - 2:30 PM</option>
+                        <option value="2:30 PM - 3:00 PM">2:30 PM - 3:00 PM</option>
+                        <option value="3:00 PM - 3:30 PM">3:00 PM - 3:30 PM</option>
+                        <option value="3:30 PM - 4:00 PM">3:30 PM - 4:00 PM</option>
+                    </select>
+
+                    <small id="sessionAvailability" aria-live="polite">
+                        Select an appointment date to check available slots.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentPurpose">Purpose</label>
+
+                    <select id="appointmentPurpose" required>
+                        <option value="">Select purpose</option>
+                        <option value="For DFA">For DFA</option>
+                        <option value="For CHED">For CHED</option>
+                        <option value="For PNP">For PNP</option>
+                        <option value="For Board Exam/PRC">For Board Exam/PRC</option>
+                        <option value="For Scholarship">For Scholarship</option>
+                        <option value="Others">Others (please specify)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="otherPurposeGroup" hidden>
+                    <label for="otherPurpose">Please specify your purpose</label>
+                    <textarea
+                        id="otherPurpose"
+                        rows="3"
+                        placeholder="Enter your purpose..."
+                    ></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <a href="student-dashboard.html" class="secondary-button">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="primary-button">
+                        Submit Appointment
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase/supabase.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Walk-in Transaction | PLMUN Registrar</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="navbar-brand">
+            PLMUN Registrar
+        </div>
+
+        <div class="navbar-right">
+
+            <span id="studentName">Student</span>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
+
+        <div class="page-header">
+
+            <h1>Walk-in Transaction</h1>
+
+            <p>
+                Submit your Registrar concern and receive
+                a queue number.
+            </p>
+
+        </div>
+
+
+        <!-- WALK-IN FORM -->
+        <div class="form-card" id="walkInCard">
+
+            <form id="walkInForm">
+
+                <div class="form-group">
+
+                    <label for="walkInService">
+                        Select Registrar Service
+                    </label>
+
+                    <select
+                        id="walkInService"
+                        name="service"
+                        required
+                    >
+
+                        <option value="">
+                            Loading services...
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="walkInPurpose">
+                        Purpose / Concern
+                    </label>
+
+                    <textarea
+                        id="walkInPurpose"
+                        name="purpose"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Briefly describe your concern..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="walk-in-warning">
+
+                    <strong>Important:</strong>
+
+                    <p>
+                        
+
+Please review your selected service and concern carefully before submitting. Pay the applicable service fee at the University Treasury and secure your official receipt before generating your queue number.
+
+Once you submit your request and your queue number is generated, your transaction is recorded. Please ensure that all information is correct before proceeding.
+
+After generating your queue number, proceed to the Registrar waiting area, present your official receipt, and monitor the queue display.
+                    </p>
+
+                </div>
+
+
+                <div class="form-buttons">
+
+                    <a
+                        href="student-dashboard.html"
+                        class="secondary-button"
+                    >
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        id="generateQueueButton"
+                        class="primary-button"
+                    >
+                        Generate Queue Number
+                    </button>
+
+                </div>
+
+                <p
+                    id="walkInMessage"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </div>
+
+
+        <!-- QUEUE CONFIRMATION -->
+        <div
+            class="generated-queue"
+            id="generatedQueue"
+            style="display: none;"
+        >
+
+            <p>Your Queue Number</p>
+
+            <div id="generatedQueueNumber">
+                --
+            </div>
+
+            <span id="queueConfirmationMessage">
+                Your walk-in request has been submitted.
+            </span>
+
+            <p>
+                Please wait for your number to be called.
+            </p>
+
+            <a
+                href="queue-status.html"
+                class="dashboard-button"
+            >
+                View Queue Status
+            </a>
+
+            <a
+                href="student-dashboard.html"
+                class="secondary-button"
+            >
+                Return to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase/supabase.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

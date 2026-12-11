@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Queue Status | PLMUN Registrar</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="navbar-brand">
+            PLMUN Registrar
+        </div>
+
+        <div class="navbar-right">
+
+            <span id="studentName">
+                Student
+            </span>
+
+            <button
+                id="logoutButton"
+                class="logout-button"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- MAIN -->
+
+    <main class="page-container">
+
+
+        <div class="page-header">
+
+            <h1>
+                Queue Status
+            </h1>
+
+            <p>
+                Check your current queue position.
+            </p>
+
+        </div>
+
+
+
+        <!-- QUEUE CARD -->
+
+        <div class="queue-card">
+
+
+            <div class="queue-label">
+                YOUR QUEUE NUMBER
+            </div>
+
+
+            <div
+                class="queue-number"
+                id="queueNumber"
+            >
+                --
+            </div>
+
+
+            <div
+                class="queue-status-text"
+                id="queueStatusText"
+            >
+                No active queue
+            </div>
+
+
+            <div class="queue-information">
+
+
+                <div class="queue-info-item">
+
+                    <span>
+                        Service
+                    </span>
+
+                    <strong id="queueService">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="queue-info-item">
+
+                    <span>
+                        Current Number
+                    </span>
+
+                    <strong id="currentQueueNumber">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="queue-info-item">
+
+                    <span>
+                        People Ahead
+                    </span>
+
+                    <strong id="peopleAhead">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="queue-info-item">
+
+                    <span>
+                        Window
+                    </span>
+
+                    <strong id="queueWindow">
+                        --
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- INFORMATION -->
+
+        <div class="information-card">
+
+            <h2>
+                Queue Information
+            </h2>
+
+            <p>
+                Please wait for your queue number
+                to be called on the Registrar Office
+                TV display.
+            </p>
+
+            <p>
+                Make sure you are available when
+                your number is called.
+            </p>
+
+        </div>
+
+
+
+        <a
+            href="student-dashboard.html"
+            class="back-button"
+        >
+            ← Back to Dashboard
+        </a>
+
+
+    </main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>

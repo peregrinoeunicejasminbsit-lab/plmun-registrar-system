@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue Management | PLMun</title>
+    <link rel="stylesheet" href="registrar.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <h2>PLMun</h2>
+        <p>Registrar System</p>
+    </div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="appointments.html" class="nav-link">Appointments</a>
+        <a href="queue.html" class="nav-link active">Queue Management</a>
+        <a href="walk-in.html" class="nav-link">Walk-in Transaction</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="reports.html" class="nav-link">Reports</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</aside>
+
+<main class="main-content">
+    <div class="topbar">
+        <div>
+            <h1>Queue Management</h1>
+            <p>Manage approved appointments and the current waiting queue.</p>
+        </div>
+    </div>
+
+    <div class="now-serving">
+        <p>NOW SERVING</p>
+        <h1 id="nowServingNumber">—</h1>
+        <p id="nowServingService">No appointment currently being served</p>
+
+        <div class="queue-actions">
+            <button class="btn btn-green" onclick="queueAction('start')">
+                Start
+            </button>
+            <button class="btn btn-yellow" onclick="queueAction('recall')">
+                Recall
+            </button>
+            <button class="btn btn-gray" onclick="queueAction('skip')">
+                Skip
+            </button>
+            <button class="btn btn-green" onclick="queueAction('complete')">
+                Complete
+            </button>
+        </div>
+
+        <p id="queueMessage"></p>
+    </div>
+
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Waiting Queue</h2>
+
+        <div>
+            <label for="queueDate">Queue Date:</label>
+            <input type="date" id="queueDate">
+
+            <button class="btn btn-green" onclick="loadQueuePage()">
+                Refresh Queue
+            </button>
+        </div>
+    </div>
+
+       <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Queue No.</th>
+                <th>Student</th>
+                <th>Service</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="waitingQueueBody">
+            <tr>
+                <td colspan="5">Loading queue...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+        <p id="queueLoadMessage"></p>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="registrar.js"></script>
+
+</body>
+</html>

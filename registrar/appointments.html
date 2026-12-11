@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Appointments | PLMun</title>
+
+    <link rel="stylesheet" href="registrar.css">
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        <h2>PLMun</h2>
+        <p>Registrar System</p>
+    </div>
+
+    <nav>
+
+        <a href="dashboard.html" class="nav-link">
+            Dashboard
+        </a>
+
+        <a href="appointments.html" class="nav-link active">
+            Appointments
+        </a>
+
+        <a href="queue.html" class="nav-link">
+            Queue Management
+        </a>
+
+        <a href="walk-in.html" class="nav-link">
+            Walk-in Transaction
+        </a>
+
+        <a href="services.html" class="nav-link">
+            Services
+        </a>
+
+    
+
+        <a href="reports.html" class="nav-link">
+            Reports
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</aside>
+
+
+<main class="main-content">
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>Appointments</h1>
+
+            <p>
+                Review and manage student appointment requests.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+       <div class="filter-bar">
+
+    <input
+        type="text"
+        id="searchStudent"
+        placeholder="Search student..."
+    >
+
+    <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="in_progress">In Progress</option>
+        <option value="completed">Completed</option>
+        <option value="rejected">Rejected (Historical)</option>
+    </select>
+
+    <select id="serviceFilter">
+        <option value="">All Services</option>
+    </select>
+
+</div>
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Student No.</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+        <tbody id="appointmentsTableBody">
+</tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="registrar.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | PLMUN Registrar</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="reference-login-page reference-register-page">
+
+    <!-- UNIVERSITY HEADER -->
+    <header class="reference-header">
+
+        <div class="reference-header-brand">
+            <div class="reference-university-name">
+                <strong>PAMANTASAN NG LUNGSOD NG MUNTINLUPA</strong>
+                <span>UNIVERSITY REGISTRAR</span>
+            </div>
+        </div>
+
+        <div class="reference-header-label">
+            STUDENT SERVICES PORTAL
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="reference-main">
+
+        <!-- LEFT WELCOME SECTION -->
+        <section class="reference-hero">
+
+            <div class="reference-hero-content">
+
+                <span class="reference-eyebrow">
+                    WELCOME TO YOUR UNIVERSITY PORTAL
+                </span>
+
+                <h1>
+                    CAMPUS<br>
+                    <span>CONNECT</span>
+                </h1>
+
+                <div class="reference-gold-line"></div>
+
+                <h2>
+                    Your academic journey,<br>
+                    all in one place.
+                </h2>
+
+                <p>
+                    Create your student account to access registrar
+                    appointments, monitor your queue, and manage
+                    your academic transactions through one convenient
+                    online platform.
+                </p>
+
+            </div>
+
+            <div class="reference-watermark" aria-hidden="true">
+                PLMUN
+            </div>
+
+        </section>
+
+        <!-- RIGHT REGISTRATION SECTION -->
+        <section class="reference-login-area">
+
+            <div class="reference-login-card">
+
+                <div class="reference-form-heading">
+
+                    <span class="reference-form-eyebrow">
+                        STUDENT REGISTRATION
+                    </span>
+
+                    <h2>Create Account</h2>
+
+                    <p>
+                        Verify your student information to get started.
+                    </p>
+
+                </div>
+
+                <form id="registerForm">
+
+                    <!-- Keeps compatibility with the existing JS -->
+                    <input
+                        type="hidden"
+                        id="registerRole"
+                        value="student"
+                    >
+
+                    <div class="form-group">
+
+                        <label for="registerStudentNumber">
+                            Student Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registerStudentNumber"
+                            placeholder="Enter your student number"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="registerEmail">
+                            Institutional Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            placeholder="Enter your institutional email"
+                            required
+                        >
+
+                    </div>
+
+                    
+<div class="form-group">
+
+    <label for="registerCourse">
+        College Program
+    </label>
+
+    <select id="registerCourse" required>
+
+        <option value="">Select your college program</option>
+        <option value="Bachelor of Arts in Political Science">Bachelor of Arts in Political Science</option>
+        <option value="Bachelor of Public Administration">Bachelor of Public Administration</option>
+        <option value="Bachelor of Science in Industrial Security Management">Bachelor of Science in Industrial Security Management</option>
+        <option value="Bachelor of Science in Information Technology">Bachelor of Science in Information Technology</option>
+        <option value="Bachelor of Science in Business Administration">Bachelor of Science in Business Administration</option>
+        <option value="Bachelor of Science in Accountancy">Bachelor of Science in Accountancy</option>
+        <option value="Bachelor of Science in Management Accounting">Bachelor of Science in Management Accounting</option>
+        <option value="Doctor of Medicine">Doctor of Medicine</option>
+        <option value="Bachelor of Science in Social Work">Bachelor of Science in Social Work</option>
+        <option value="Bachelor of Secondary Education">Bachelor of Secondary Education</option>
+        <option value="Bachelor of Elementary Education">Bachelor of Elementary Education</option>
+        <option value="Bachelor of Science in Psychology">Bachelor of Science in Psychology</option>
+        <option value="Bachelor of Science in Criminology">Bachelor of Science in Criminology</option>
+        <option value="Bachelor of Arts in Communication">Bachelor of Arts in Communication</option>
+        <option value="Bachelor of Science in Computer Science">Bachelor of Science in Computer Science</option>
+        <option value="Associate in Computer Technology">Associate in Computer Technology</option>
+
+    </select>
+
+</div>
+
+
+                    <div class="form-group">
+
+                        <label for="registerPassword">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="primary-button reference-login-button"
+                    >
+                        CREATE ACCOUNT
+                    </button>
+
+                </form>
+
+                <p class="auth-link reference-register-link">
+                    Already have an account?
+                    <a href="index.html">Log in here</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="reference-footer">
+        © Pamantasan ng Lungsod ng Muntinlupa | Registrar Appointment & Queue System
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase/supabase.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+

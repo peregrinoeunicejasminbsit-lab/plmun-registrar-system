@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details | PLMun</title>
+    <link rel="stylesheet" href="registrar.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <h2>PLMun</h2>
+        <p>Registrar System</p>
+    </div>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="appointments.html" class="nav-link active">Appointments</a>
+        <a href="queue.html" class="nav-link">Queue Management</a>
+        <a href="walk-in.html" class="nav-link">Walk-in Transaction</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="reports.html" class="nav-link">Reports</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h1>Appointment Details</h1>
+            <p>Review the student's appointment request.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <label>Student Name</label>
+                <p id="studentName">Loading...</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Student Number</label>
+                <p id="studentNumber">Loading...</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Email</label>
+                <p id="studentEmail">Loading...</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Service</label>
+                <p id="serviceName">Loading...</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Appointment Date</label>
+                <p id="appointmentDate">Loading...</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Appointment Time</label>
+                <p id="appointmentTime">Loading...</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Status</label>
+                <p id="appointmentStatus">Loading...</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Queue Number</label>
+                <p id="queueNumber">Not yet generated</p>
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button type="button" class="btn btn-green"
+                onclick="appointmentAction('approve')">
+                Approve
+            </button>
+
+            <button type="button" class="btn btn-yellow"
+                onclick="appointmentAction('reschedule')">
+                Reschedule
+            </button>
+
+            <a href="appointments.html" class="btn btn-gray">
+                Back
+            </a>
+
+        </div>
+
+        <div id="rescheduleForm" hidden
+             style="margin-top: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+
+            <h3>Reschedule Appointment</h3>
+
+            <div style="margin-bottom: 15px;">
+                <label for="newAppointmentDate">New Appointment Date</label>
+                <input type="date" id="newAppointmentDate" required>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="newAppointmentTime">New Appointment Time</label>
+                <input type="time" id="newAppointmentTime" required>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-green"
+                    onclick="saveReschedule()">
+                    Save New Schedule
+                </button>
+
+                <button type="button" class="btn btn-gray"
+                    onclick="cancelReschedule()">
+                    Cancel
+                </button>
+            </div>
+
+        </div>
+
+        <p id="appointmentMessage"></p>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase/supabase.js"></script>
+<script src="registrar.js"></script>
+
+</body>
+</html>
