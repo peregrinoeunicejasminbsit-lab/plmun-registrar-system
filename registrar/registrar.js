@@ -511,53 +511,60 @@ if (!["pending", "approved"].includes(appointment.status)) {
     message.textContent = selectedAction.progress;
 
     
+
 try {
+    // 1. Retrieve the appointment using its ID.
     const { data: appointment, error: fetchError } = await client
         .from("tbl_appointments")
-        .select("appointment_id, appointment_date, queue_number")
+        .select("appointment_id, appointment_date, status, queue_number")
         .eq("appointment_id", appointmentId)
-        .eq("status", "pending")
         .maybeSingle();
 
     if (fetchError) throw fetchError;
 
     if (!appointment) {
-        message.textContent =
-            "No appointment was updated. It may no longer be pending.";
+        message.textContent = "Appointment not found.";
         return;
     }
 
-    const updates = {
-        status: selectedAction.status
-    };
+    console.log("Appointment retrieved:", appointment);
 
-    if (action === "approve") {
-    if (!appointment.appointment_date) {
+    // 2. Check whether the appointment is still pending.
+    if (String(appointment.status).trim().toLowerCase() !== "pending") {
+        message.textContent =
+            "This appointment is no longer pending. Current status: " +
+            appointment.status;
+        return;
+    }
+
+    // 3. Check the appointment date before approving.
+    if (action === "approve" && !appointment.appointment_date) {
         message.textContent = "Appointment date is missing.";
         return;
     }
-}
 
+    // 4. Update the appointment.
     const { data, error } = await client
         .from("tbl_appointments")
-        .update(updates)
+        .update({ status: selectedAction.status })
         .eq("appointment_id", appointmentId)
-        .eq("status", "pending")
+        .eq("status", appointment.status)
         .select("appointment_id, status, queue_number");
 
     if (error) throw error;
 
     if (!data || data.length === 0) {
         message.textContent =
-            "No appointment was updated. It may no longer be pending.";
+            "No appointment was updated. Check the Supabase UPDATE policy.";
         return;
     }
 
+    // 5. Display the result.
     message.textContent = selectedAction.success;
 
     if (action === "approve") {
         message.textContent +=
-            " Queue number: " + data[0].queue_number;
+            " Queue number: " + (data[0].queue_number ?? "Not generated");
     }
 
     const statusElement = document.getElementById("appointmentStatus");
@@ -1474,13 +1481,22 @@ if (action === "recall") {
             throw new Error("Unknown queue action.");
         }
 
-        const { error: updateError } = await client
-            .from("tbl_appointments")
-            .update({ status: newStatus })
-            .eq("appointment_id", target.appointment_id)
-            .eq("status", target.status);
+       
+const { data: updatedRows, error: updateError } = await client
+    .from("tbl_appointments")
+    .update({ status: newStatus })
+    .eq("appointment_id", target.appointment_id)
+    .eq("status", target.status)
+    .select("appointment_id, status, queue_number");
 
-        if (updateError) throw updateError;
+if (updateError) throw updateError;
+
+if (!updatedRows || updatedRows.length === 0) {
+    throw new Error(
+        "No record was updated. Check the Supabase UPDATE policy for tbl_appointments."
+    );
+}
+
 
         if (message) {
             message.textContent =
